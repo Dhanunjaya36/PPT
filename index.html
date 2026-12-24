@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PRIMEPATH TRANSPORT LTD | Future-Ready Logistics, Courier & Freight</title>
+<meta name="description" content="PRIMEPATH TRANSPORT LTD — UK road freight, courier, parcel and logistics support. Luton based. WhatsApp quote: +44 7407 500996." />
+<meta name="theme-color" content="#020611" />
+<link rel="icon" href="assets/primepath-05-logo.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "PRIMEPATH TRANSPORT LTD",
+  "image": "assets/primepath-05-logo.jpg",
+  "telephone": "+447407500996",
+  "email": "dhineswaranfire@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "56 Lindon Road",
+    "addressLocality": "Luton",
+    "postalCode": "LU4 9QZ",
+    "addressCountry": "GB"
+  },
+  "areaServed": "United Kingdom",
+  "description": "Road freight, courier and parcel services, and logistics transport support based in Luton, UK.",
+  "makesOffer": [
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Freight transport by road","description":"SIC 49410"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Other postal and courier activities","description":"SIC 53202"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Other transportation support activities","description":"SIC 52290"}}
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#020611;
+    --panel:rgba(8,24,52,.68);
+    --panel2:rgba(10,32,68,.62);
+    --border:rgba(0,229,255,.22);
+    --cyan:#00e5ff;
+    --blue:#2563ff;
+    --ice:#eaf7ff;
+    --muted:#9db7dc;
+    --accent:var(--cyan);
+    --accent2:var(--blue);
+    --glow:0 0 34px rgba(0,229,255,.22);
+    --radius:22px;
+  }
+  body[data-accent="violet"]{--accent:#a78bfa;--accent2:#ec4899;--glow:0 0 34px rgba(167,139,250,.28);}
+  body[data-accent="lime"]{--accent:#a3e635;--accent2:#22c55e;--glow:0 0 34px rgba(163,230,53,.24);}
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ice);
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(37,99,255,.26), transparent 60%),
+      radial-gradient(900px 500px at 5% 10%, rgba(0,229,255,.14), transparent 55%),
+      linear-gradient(180deg,#020611 0%,#061225 45%,#020611 100%);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(0,229,255,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.055) 1px, transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(circle at 50% 15%, black 0%, transparent 78%);
+    animation:gridMove 18s linear infinite;
+  }
+  #bgCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+    pointer-events:none;
+    opacity:.62;
+  }
+  @keyframes gridMove{to{background-position:46px 46px,46px 46px}}
+  @keyframes pulseGlow{0%,100%{box-shadow:0 0 18px rgba(0,229,255,.25)}50%{box-shadow:0 0 40px rgba(0,229,255,.48)}}
+  @keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(600%)}}
+  @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  button,input,select,textarea{font:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1240px;margin:auto;padding:0 20px}
+  section{padding:76px 0}
+  .glass{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:0 20px 60px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.025);
+    backdrop-filter:blur(14px);
+  }
+  .section-title{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-1px}
+  .section-title span{color:var(--accent);text-shadow:0 0 28px rgba(0,229,255,.45)}
+  .section-sub{color:var(--muted);max-width:780px;line-height:1.65;margin:0 0 30px}
+  .small{font-size:13px;color:var(--muted);line-height:1.6}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px);background:rgba(2,8,20,.72);border-bottom:1px solid var(--border)}
+  #scrollBar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
+  .nav{max-width:1240px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.5px}
+  .brand img{height:44px;width:auto;border-radius:10px;background:#fff;padding:3px;box-shadow:var(--glow)}
+  .brand span small{display:block;color:var(--accent);font-weight:700;font-size:10px;letter-spacing:2px}
+  .menu-btn{display:none;background:rgba(0,229,255,.08);border:1px solid var(--border);color:var(--ice);font-size:22px;border-radius:12px;padding:7px 11px;cursor:pointer}
+  nav.links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  nav.links a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:700;transition:.2s}
+  nav.links a:hover{color:var(--accent);text-shadow:0 0 18px rgba(0,229,255,.8)}
+  .cta{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#00101f !important;font-weight:900 !important;box-shadow:var(--glow);border:none;cursor:pointer;text-decoration:none}
+  .accent-wrap{display:flex;align-items:center;gap:6px;padding-left:8px;border-left:1px solid var(--border)}
+  .accent-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
+  .accent-dot[data-accent-btn="cyan"]{background:#00e5ff}
+  .accent-dot[data-accent-btn="violet"]{background:#a78bfa}
+  .accent-dot[data-accent-btn="lime"]{background:#a3e635}
+  .accent-dot.active{border-color:#fff;box-shadow:0 0 12px var(--accent)}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.02fr 1fr;gap:30px;align-items:center;padding:56px 0 40px}
+  .hero-copy{padding:30px;position:relative;overflow:hidden}
+  .hero-copy::after{content:"";position:absolute;left:0;right:0;top:-80%;height:80%;background:linear-gradient(transparent,rgba(0,229,255,.10),transparent);animation:scan 5s linear infinite;pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--border);color:var(--accent);font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;background:rgba(0,229,255,.06);box-shadow:var(--glow)}
+  .hero h1{font-size:clamp(34px,5.4vw,68px);line-height:.98;letter-spacing:-2px;margin:20px 0 14px}
+  .hero h1 span{color:var(--accent);text-shadow:0 0 36px rgba(0,229,255,.45)}
+  .hero p{color:var(--muted);line-height:1.7;font-size:16px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;border:1px solid var(--border);background:rgba(0,229,255,.08);color:var(--ice);font-weight:800;text-decoration:none;cursor:pointer;transition:.2s}
+  .btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--glow)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#00101f;border:none;box-shadow:var(--glow)}
+  .btn.small-btn{padding:9px 13px;font-size:13px;border-radius:11px}
+
+  /* CAROUSEL */
+  .carousel{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--border);background:#020b18;box-shadow:0 25px 80px rgba(0,0,0,.45),var(--glow);aspect-ratio:16/11}
+  .slides{position:absolute;inset:0}
+  .slide{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform 1.2s ease}
+  .slide.active{opacity:1;transform:scale(1)}
+  .slide img{width:100%;height:100%;object-fit:cover}
+  .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(2,8,20,.82) 100%)}
+  .slide-caption{position:absolute;left:18px;right:18px;bottom:40px;z-index:2;padding:12px 14px;border-radius:14px;background:rgba(2,8,20,.58);border:1px solid rgba(0,229,255,.22);backdrop-filter:blur(10px);font-size:13px;font-weight:800;color:#dff8ff}
+  .car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:rgba(2,8,20,.55);color:#fff;font-size:24px;cursor:pointer;backdrop-filter:blur(10px)}
+  .car-btn.prev{left:12px}.car-btn.next{right:12px}
+  .dots{position:absolute;z-index:6;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);border:none;cursor:pointer}
+  .dot.active{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 0}
+  .stat{padding:18px;text-align:center}
+  .stat b{display:block;font-size:30px;color:var(--accent);text-shadow:0 0 22px rgba(0,229,255,.4)}
+  .stat span{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.4px}
+
+  /* CARDS */
+  .grid{display:grid;gap:18px}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .card{padding:24px;transition:.25s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--glow)}
+  .card .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(37,99,255,.18));border:1px solid var(--border);font-size:24px;margin-bottom:14px}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .card p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+  .sic{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.8px;color:var(--accent);background:rgba(0,229,255,.08);border:1px solid var(--border)}
+
+  /* DASHBOARD */
+  .dash-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+  .dash-main{padding:24px}
+  .dash-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .live-dot{color:#22c55e;font-weight:900;font-size:12px;letter-spacing:.8px}
+  .module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+  .module{padding:12px;border-radius:14px;border:1px solid rgba(0,229,255,.16);background:rgba(0,229,255,.04);display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800}
+  .module em{font-style:normal;color:#22c55e;font-size:11px}
+  .radar-row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin-top:14px}
+  .radar{width:140px;height:140px;border-radius:50%;border:1px solid rgba(0,229,255,.3);position:relative;background:radial-gradient(circle,rgba(0,229,255,.14),transparent 62%);overflow:hidden}
+  .radar::before,.radar::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(0,229,255,.18);inset:22px}
+  .radar::after{inset:46px}
+  .radar i{position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0deg,rgba(0,229,255,.35) 40deg,transparent 90deg);animation:spinSlow 4s linear infinite}
+  .clock-label{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:900}
+  .clock{font-size:38px;font-weight:900;letter-spacing:1px;margin:6px 0;color:var(--ice);text-shadow:0 0 24px rgba(0,229,255,.3)}
+  .dash-side{padding:24px}
+  .dash-side hr{border:none;border-top:1px solid rgba(0,229,255,.14);margin:16px 0}
+
+  /* QUOTE */
+  .quote-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+  form label{display:block;font-size:12px;font-weight:900;letter-spacing:.6px;color:var(--accent);margin:12px 0 6px;text-transform:uppercase}
+  input,select,textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid rgba(0,229,255,.22);background:rgba(1,8,20,.65);color:var(--ice);outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
+  textarea{min-height:86px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .progress{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 6px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  .quote-summary{margin-top:14px;padding:14px;border-radius:14px;border:1px dashed rgba(0,229,255,.35);background:rgba(0,229,255,.04);color:var(--muted);font-size:13px;white-space:pre-wrap;line-height:1.55;max-height:230px;overflow:auto}
+  .checklist{list-style:none;padding:0;margin:0}
+  .checklist li{padding:10px 0;border-bottom:1px solid rgba(0,229,255,.12);color:var(--muted);font-size:14px}
+  .checklist li::before{content:"▹ ";color:var(--accent);font-weight:900}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .gallery-grid figure{margin:0;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--border);background:#020b18;aspect-ratio:4/3;cursor:zoom-in}
+  .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:.5s}
+  .gallery-grid figure:hover img{transform:scale(1.07)}
+  .gallery-grid figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 10px;border-radius:10px;background:rgba(2,8,20,.65);border:1px solid rgba(0,229,255,.2);font-size:11px;font-weight:800;color:#dff8ff;backdrop-filter:blur(8px)}
+
+  /* REVIEWS */
+  .review-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .star-picker{display:flex;gap:4px;margin:6px 0 8px}
+  .star-picker button{background:none;border:none;font-size:30px;line-height:1;color:rgba(255,255,255,.22);cursor:pointer;padding:0 2px}
+  .star-picker button.on{color:#ffd166;text-shadow:0 0 14px rgba(255,209,102,.5)}
+  .review-item{padding:16px;border-radius:14px;border:1px solid rgba(0,229,255,.18);background:rgba(0,229,255,.04);margin-bottom:10px}
+  .review-item strong{display:block;margin-bottom:4px}
+  .stars{color:#ffd166;letter-spacing:2px}
+  .review-meta{font-size:12px;color:var(--muted);margin-top:5px}
+  .review-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .review-toolbar select{width:auto;padding:8px 10px;font-size:12px}
+
+  /* FAQ + CONTACT */
+  details.faq{padding:16px 18px;margin-bottom:10px}
+  details.faq summary{cursor:pointer;font-weight:900;color:var(--ice)}
+  details.faq p{color:var(--muted);line-height:1.65;font-size:14px;margin:10px 0 0}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .contact-card{padding:20px}
+  .contact-card a{color:var(--accent);text-decoration:none;font-weight:800}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:34px 0 110px;color:var(--muted);font-size:13px}
+  footer strong{color:var(--ice)}
+
+  /* FLOATING */
+  .whatsapp-fab{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:#25D366;color:#04210f;font-weight:900;text-decoration:none;box-shadow:0 10px 36px rgba(37,211,102,.45);border:2px solid rgba(255,255,255,.35);animation:pulseGlow 2.8s infinite}
+  .whatsapp-fab svg{width:28px;height:28px;fill:#04210f}
+  .ai-fab{position:fixed;right:18px;bottom:84px;z-index:80;padding:12px 15px;border-radius:999px;border:1px solid var(--accent);background:linear-gradient(135deg,rgba(0,229,255,.25),rgba(37,99,255,.35));color:#eaffff;font-weight:900;cursor:pointer;box-shadow:var(--glow);backdrop-filter:blur(12px)}
+  .ai-panel{position:fixed;right:18px;bottom:146px;width:min(390px,calc(100vw - 36px));height:min(560px,calc(100vh - 180px));z-index:90;display:none;flex-direction:column;overflow:hidden;border-radius:20px}
+  .ai-panel.open{display:flex}
+  .ai-head{padding:14px 16px;background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(37,99,255,.22));border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:900}
+  .ai-head button{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+  .ai-messages{flex:1;min-height:220px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+  .msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.45}
+  .msg.bot{align-self:flex-start;background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.22)}
+  .msg.user{align-self:flex-end;background:rgba(37,99,255,.28);border:1px solid rgba(37,99,255,.45)}
+  .msg.typing{opacity:.8;font-style:italic;animation:blink 1.2s infinite}
+  .ai-quick{padding:8px 12px;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid rgba(0,229,255,.14)}
+  .ai-quick button{padding:7px 9px;border-radius:999px;border:1px solid var(--border);background:rgba(0,229,255,.06);color:var(--ice);font-size:11px;cursor:pointer}
+  .ai-input{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(0,229,255,.14)}
+  .ai-input input{flex:1}
+  .ai-input button{padding:10px 13px;border-radius:12px;border:none;background:var(--accent);color:#00101f;font-weight:900;cursor:pointer}
+
+  /* LIGHTBOX */
+  .modal{position:fixed;inset:0;z-index:110;display:none;place-items:center;background:rgba(1,5,12,.92);backdrop-filter:blur(10px);padding:30px}
+  .modal.open{display:grid}
+  .modal img{max-width:92vw;max-height:84vh;border-radius:18px;border:1px solid var(--border);box-shadow:0 20px 80px rgba(0,0,0,.6)}
+  .modal-close{position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:rgba(2,8,20,.7);color:#fff;font-size:26px;cursor:pointer}
+  .modal-nav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:rgba(2,8,20,.7);color:#fff;font-size:28px;cursor:pointer}
+  .modal-nav.prev{left:18px}.modal-nav.next{right:18px}
+
+  /* COOKIE + TOASTS */
+  .cookie{position:fixed;left:18px;bottom:18px;z-index:95;display:none;align-items:center;gap:12px;flex-wrap:wrap;max-width:520px;padding:12px 14px;font-size:13px;color:var(--muted)}
+  .cookie.show{display:flex}
+  .cookie button{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:#00101f;font-weight:900;cursor:pointer}
+  #toasts{position:fixed;top:86px;right:18px;z-index:100;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+  .toast{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(2,8,20,.88);backdrop-filter:blur(12px);box-shadow:var(--glow);font-size:13px;max-width:320px;transition:.3s}
+
+  @media(max-width:980px){
+    .hero,.quote-grid,.review-layout,.dash-grid{grid-template-columns:1fr}
+    .grid.three,.contact-grid,.gallery-grid{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    .menu-btn{display:block}
+    nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(2,8,20,.97);border-bottom:1px solid var(--border);padding:18px 20px;flex-direction:column;align-items:flex-start;gap:14px;backdrop-filter:blur(18px)}
+    .nav.open nav.links{display:flex}
+    .accent-wrap{border-left:none;padding-left:0}
+  }
+  @media(max-width:650px){
+    .grid.three,.grid.two,.contact-grid,.gallery-grid,.row,.module-grid{grid-template-columns:1fr}
+    .radar-row{grid-template-columns:1fr}
+    .whatsapp-fab span{display:none}
+    .whatsapp-fab{padding:13px}
+    .ai-panel{right:12px;bottom:140px;width:calc(100vw - 24px);height:min(560px,calc(100vh - 170px))}
+    .cookie{left:12px;right:12px;bottom:150px;max-width:none}
+    .stat b{font-size:26px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div id="scrollBar"></div>
+
+<header>
+  <div class="nav" id="nav">
+    <a class="brand" href="#home">
+      <img src="assets/primepath-05-logo.jpg" alt="PRIMEPATH TRANSPORT LTD logo" />
+      <span>PRIMEPATH<br><small>TRANSPORT LTD</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#ops">PrimePath OS</a>
+      <a href="#gallery">Fleet</a>
+      <a href="#quote">Get Quote</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <span class="accent-wrap" aria-label="Accent colour">
+        <button class="accent-dot active" data-accent-btn="cyan" aria-label="Cyan theme"></button>
+        <button class="accent-dot" data-accent-btn="violet" aria-label="Violet theme"></button>
+        <button class="accent-dot" data-accent-btn="lime" aria-label="Lime theme"></button>
+      </span>
+      <a class="cta" href="https://wa.me/447407500996?text=Hello%20PrimePath%20Transport%20Ltd%2C%20I%20need%20a%20quote." target="_blank" rel="noopener">WhatsApp Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="home" class="wrap">
+    <div class="hero">
+      <div class="hero-copy glass reveal">
+        <div class="badge">2050-ready logistics interface • Luton UK</div>
+        <h1>Future-ready <span>transport</span> & courier control.</h1>
+        <p>
+          PRIMEPATH TRANSPORT LTD delivers road freight, courier & parcel services and transport support
+          from Luton across the UK. Smart quoting, WhatsApp-first contact and a modern logistics experience.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#quote">Get a Quote</a>
+          <a class="btn" href="https://wa.me/447407500996?text=Hello%20PrimePath%20Transport%20Ltd%2C%20I%20need%20a%20quote." target="_blank" rel="noopener">WhatsApp Us</a>
+          <a class="btn" href="tel:+447407500996">Call 07407 500996</a>
+        </div>
+        <p class="small" style="margin-top:18px">Registered SIC codes: 53202 • 49410 • 52290</p>
+      </div>
+
+      <div class="carousel reveal" id="carousel" aria-label="PrimePath fleet and operations image carousel">
+        <div class="slides">
+          <div class="slide active">
+            <img src="assets/primepath-01-depot-fleet.jpg" alt="PrimePath depot and fleet yard" />
+            <div class="slide-caption">Luton depot • fleet ready for dispatch</div>
+          </div>
+          <div class="slide">
+            <img src="assets/primepath-02-highway-haulage.jpg" alt="PrimePath road freight truck on motorway" />
+            <div class="slide-caption">Road freight • UK-wide haulage</div>
+          </div>
+          <div class="slide">
+            <img src="assets/primepath-03-courier-parcel.jpg" alt="PrimePath courier and parcel loading" />
+            <div class="slide-caption">Courier & parcel operations • express dispatch</div>
+          </div>
+          <div class="slide">
+            <img src="assets/primepath-04-control-room.jpg" alt="PrimePath control room and logistics support" />
+            <div class="slide-caption">Control room • logistics & transport support</div>
+          </div>
+          <div class="slide">
+            <img src="assets/primepath-05-logo.jpg" alt="PrimePath Transport Ltd logo" />
+            <div class="slide-caption">PRIMEPATH TRANSPORT LTD • brand identity</div>
+          </div>
+          <div class="slide">
+            <img src="assets/primepath-06-ppt-fleet.jpg" alt="PTT branded PrimePath trucks" />
+            <div class="slide-caption">PTT fleet • courier, express & logistics</div>
+          </div>
+        </div>
+        <button class="car-btn prev" id="prevBtn" aria-label="Previous image">‹</button>
+        <button class="car-btn next" id="nextBtn" aria-label="Next image">›</button>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat glass"><b data-count="3">0</b><span>Core SIC service codes</span></div>
+      <div class="stat glass"><b data-count="6">0</b><span>Fleet visuals on homepage</span></div>
+      <div class="stat glass"><b data-count="3" data-suffix="s">0s</b><span>Auto carousel interval</span></div>
+      <div class="stat glass"><b data-count="1">0</b><span>Luton HQ base</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="wrap">
+    <h2 class="section-title reveal">Technology-led <span>transport services</span></h2>
+    <p class="section-sub reveal">
+      Service options aligned to our registered SIC codes: road freight, courier & parcel activities,
+      and transport support operations.
+    </p>
+    <div class="grid three">
+      <article class="card glass reveal">
+        <div class="icon">🚛</div>
+        <h3>Road Freight & Haulage</h3>
+        <p>Full and part-load road freight, palletised goods, contract distribution and UK-wide haulage coordination.</p>
+        <span class="sic">SIC 49410</span>
+      </article>
+      <article class="card glass reveal">
+        <div class="icon">📦</div>
+        <h3>Courier & Parcel Services</h3>
+        <p>Express courier, parcel collection and delivery, same-day/next-day options and business dispatch support.</p>
+        <span class="sic">SIC 53202</span>
+      </article>
+      <article class="card glass reveal">
+        <div class="icon">🛰️</div>
+        <h3>Logistics & Transport Support</h3>
+        <p>Dispatch coordination, route planning, transport administration and supply-chain support activities.</p>
+        <span class="sic">SIC 52290</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- PRIMEPATH OS -->
+  <section id="ops" class="wrap">
+    <h2 class="section-title reveal">PrimePath <span>OS preview</span></h2>
+    <p class="section-sub reveal">
+      A control-room style interface preview. This is not a live GPS tracker — for shipment updates,
+      send your reference via WhatsApp or email.
+    </p>
+    <div class="dash-grid">
+      <div class="glass dash-main reveal">
+        <div class="dash-top">
+          <span class="badge">Interactive preview</span>
+          <span class="live-dot">● Website modules online</span>
+        </div>
+        <h3 style="margin:0 0 6px">System modules</h3>
+        <p class="small">Live website features currently active on this page.</p>
+        <div class="module-grid">
+          <div class="module"><span>Quote Engine</span><em>ACTIVE</em></div>
+          <div class="module"><span>WhatsApp Handoff</span><em>ACTIVE</em></div>
+          <div class="module"><span>AI Assistant</span><em>ACTIVE</em></div>
+          <div class="module"><span>Review Module</span><em>ACTIVE</em></div>
+        </div>
+        <div class="radar-row">
+          <div class="radar" aria-hidden="true"><i></i></div>
+          <div>
+            <strong>UK road network interface</strong>
+            <p class="small" style="margin:6px 0 0">
+              Luton HQ • road freight, courier and transport support coordination.
+              Share collection and delivery postcodes for route confirmation.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="glass dash-side reveal">
+        <div class="clock-label">UK time (Europe/London)</div>
+        <div id="ukClock" class="clock">--:--:--</div>
+        <div id="ukDate" class="small"></div>
+        <hr>
+        <div class="small"><strong>HQ:</strong> 56 Lindon Road, Luton, LU4 9QZ</div>
+        <div class="small" style="margin-top:8px"><strong>Phone:</strong> 07407 500996 / +44 7407 500996</div>
+        <div class="small" style="margin-top:8px"><strong>Email:</strong> dhineswaranfire@gmail.com</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section id="quote" class="wrap">
+    <h2 class="section-title reveal">Get a <span>smart quote</span></h2>
+    <p class="section-sub reveal">
+      Choose your service and vehicle options. The form builds a quote request and opens WhatsApp or email.
+      Final pricing depends on route, weight, vehicle and timing.
+    </p>
+
+    <div class="quote-grid">
+      <div class="glass card reveal">
+        <form id="quoteForm" autocomplete="on">
+          <div class="row">
+            <div>
+              <label for="service">Service type</label>
+              <select id="service">
+                <option>Road Freight / Haulage — SIC 49410</option>
+                <option>Courier & Parcel — SIC 53202</option>
+                <option>Logistics & Transport Support — SIC 52290</option>
+                <option>Contract Distribution</option>
+                <option>Urgent Same-Day Courier</option>
+              </select>
+            </div>
+            <div>
+              <label for="vehicle">Vehicle option</label>
+              <select id="vehicle">
+                <option>Sprinter van</option>
+                <option>Luton van</option>
+                <option>7.5 tonne truck</option>
+                <option>18 tonne truck</option>
+                <option>26 tonne / articulated</option>
+                <option>Not sure — advise me</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="collection">Collection postcode</label>
+              <input id="collection" placeholder="e.g. LU4 9QZ" />
+            </div>
+            <div>
+              <label for="delivery">Delivery postcode</label>
+              <input id="delivery" placeholder="e.g. M1 1AE" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="goods">Goods type</label>
+              <input id="goods" placeholder="Pallets, parcels, machinery..." />
+            </div>
+            <div>
+              <label for="weight">Weight / pallets</label>
+              <input id="weight" placeholder="e.g. 4 pallets, 300kg" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="date">Ready date</label>
+              <input id="date" type="date" />
+            </div>
+            <div>
+              <label for="frequency">Frequency</label>
+              <select id="frequency">
+                <option>One-off</option>
+                <option>Daily</option>
+                <option>Weekly</option>
+                <option>Monthly contract</option>
+                <option>Urgent / ASAP</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" placeholder="Full name" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" placeholder="Your phone number" />
+            </div>
+          </div>
+
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@company.com" />
+
+          <label for="notes">Notes</label>
+          <textarea id="notes" placeholder="Access restrictions, tail-lift, time window, etc."></textarea>
+
+          <div class="progress" aria-label="Quote readiness"><i id="quoteProgress"></i></div>
+          <div class="small" id="quoteReadiness">Readiness: 0% — complete the essential details.</div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn primary" onclick="sendQuoteWhatsApp()">Get Quote on WhatsApp</button>
+            <button type="button" class="btn" onclick="sendQuoteEmail()">Email Quote Request</button>
+            <button type="button" class="btn small-btn" onclick="copyQuote()">Copy Summary</button>
+          </div>
+        </form>
+        <div class="quote-summary" id="quoteSummary">Your quote summary will appear here.</div>
+      </div>
+
+      <aside class="glass card reveal">
+        <h3 style="margin-top:0">Quote options included</h3>
+        <ul class="checklist">
+          <li>Road freight / haulage — SIC 49410</li>
+          <li>Courier & parcel — SIC 53202</li>
+          <li>Logistics support — SIC 52290</li>
+          <li>Van, Luton, 7.5t, 18t, 26t/artic options</li>
+          <li>One-off, daily, weekly or contract frequency</li>
+          <li>WhatsApp or email quote request</li>
+          <li>UK phone: 07407 500996 / +44 7407 500996</li>
+        </ul>
+        <p class="small" style="margin-top:16px">
+          For a binding quotation, we need collection/delivery postcodes, goods dimensions/weight,
+          vehicle requirements, date and access details.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="wrap">
+    <h2 class="section-title reveal">Fleet & <span>operations gallery</span></h2>
+    <p class="section-sub reveal">All six supplied business images are included on the homepage and rotate automatically every 3 seconds in the hero carousel. Click any image to enlarge.</p>
+    <div class="gallery-grid reveal">
+      <figure><img src="assets/primepath-01-depot-fleet.jpg" alt="Depot fleet yard" loading="lazy"><figcaption>Depot & fleet yard</figcaption></figure>
+      <figure><img src="assets/primepath-02-highway-haulage.jpg" alt="Highway haulage" loading="lazy"><figcaption>Road freight on motorway</figcaption></figure>
+      <figure><img src="assets/primepath-03-courier-parcel.jpg" alt="Courier parcel loading" loading="lazy"><figcaption>Courier & parcel dispatch</figcaption></figure>
+      <figure><img src="assets/primepath-04-control-room.jpg" alt="Control room" loading="lazy"><figcaption>Logistics control room</figcaption></figure>
+      <figure><img src="assets/primepath-05-logo.jpg" alt="PrimePath logo" loading="lazy"><figcaption>Company logo</figcaption></figure>
+      <figure><img src="assets/primepath-06-ppt-fleet.jpg" alt="PTT fleet" loading="lazy"><figcaption>PTT branded fleet</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="wrap">
+    <h2 class="section-title reveal">Customer <span>review system</span></h2>
+    <p class="section-sub reveal">
+      Leave a review below. This demo stores reviews in your browser using localStorage.
+      For live public reviews, connect a backend or Google Reviews integration.
+    </p>
+
+    <div class="review-layout">
+      <div class="glass card reveal">
+        <h3 style="margin-top:0">Write a review</h3>
+        <form id="reviewForm">
+          <label for="reviewName">Your name</label>
+          <input id="reviewName" required placeholder="Name or company" />
+
+          <label>Rating</label>
+          <div class="star-picker" id="starPicker" role="group" aria-label="Choose star rating">
+            <button type="button" data-star="1" aria-label="1 star">★</button>
+            <button type="button" data-star="2" aria-label="2 stars">★</button>
+            <button type="button" data-star="3" aria-label="3 stars">★</button>
+            <button type="button" data-star="4" aria-label="4 stars">★</button>
+            <button type="button" data-star="5" aria-label="5 stars">★</button>
+          </div>
+          <input type="hidden" id="ratingValue" value="5" />
+
+          <label for="reviewText">Review</label>
+          <textarea id="reviewText" required placeholder="Tell us about your experience..."></textarea>
+
+          <div class="hero-actions">
+            <button class="btn primary" type="submit">Submit Review</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="glass card reveal">
+        <div class="review-toolbar">
+          <h3 style="margin:0">Recent reviews</h3>
+          <select id="reviewFilter" aria-label="Filter reviews by rating">
+            <option value="all">All ratings</option>
+            <option value="5">5 stars</option>
+            <option value="4">4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+            <option value="1">1 star</option>
+          </select>
+        </div>
+        <div id="reviewList">
+          <p class="small">No reviews yet. Be the first to review PRIMEPATH TRANSPORT LTD.</p>
+        </div>
+        <p class="small" id="reviewAverage" style="margin-top:14px"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap">
+    <h2 class="section-title reveal">Frequently asked <span>questions</span></h2>
+    <div class="reveal">
+      <details class="faq glass">
+        <summary>What areas do you cover?</summary>
+        <p>We are based in Luton, LU4 9QZ. Road freight, courier and transport support can be arranged across the UK subject to route and availability. Share collection and delivery postcodes for confirmation.</p>
+      </details>
+      <details class="faq glass">
+        <summary>What vehicle options are available?</summary>
+        <p>Options listed in the quote form include Sprinter van, Luton van, 7.5 tonne, 18 tonne and 26 tonne/articulated. If you are unsure, choose “Not sure — advise me”.</p>
+      </details>
+      <details class="faq glass">
+        <summary>How do I get a price?</summary>
+        <p>Complete the Get Quote form and tap WhatsApp Quote or Email Quote Request. Final pricing depends on route, weight, vehicle, timing and access details.</p>
+      </details>
+      <details class="faq glass">
+        <summary>Can I track my shipment on this website?</summary>
+        <p>This website does not provide live GPS tracking. Send your consignment/reference number to WhatsApp +44 7407 500996 or email dhineswaranfire@gmail.com and the team will assist.</p>
+      </details>
+      <details class="faq glass">
+        <summary>What are your SIC codes?</summary>
+        <p>49410 — Freight transport by road; 53202 — Other postal and courier activities; 52290 — Other transportation support activities.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap">
+    <h2 class="section-title reveal">Contact <span>PrimePath</span></h2>
+    <div class="contact-grid reveal">
+      <div class="glass contact-card">
+        <h3>📍 Address</h3>
+        <p class="small">56 Lindon Road<br>Luton<br>LU4 9QZ<br>United Kingdom</p>
+        <a class="btn small-btn" href="https://www.google.com/maps/search/?api=1&query=56+Lindon+Road+Luton+LU4+9QZ" target="_blank" rel="noopener">Open in Maps</a>
+      </div>
+      <div class="glass contact-card">
+        <h3>📞 Phone & WhatsApp</h3>
+        <p class="small">
+          UK display: <a href="tel:+447407500996">07407 500996</a><br>
+          International: <a href="tel:+447407500996">+44 7407 500996</a><br>
+          WhatsApp: <a href="https://wa.me/447407500996?text=Hello%20PrimePath%20Transport%20Ltd." target="_blank" rel="noopener">+44 7407 500996</a>
+        </p>
+      </div>
+      <div class="glass contact-card">
+        <h3>✉️ Email</h3>
+        <p class="small"><a href="mailto:dhineswaranfire@gmail.com">dhineswaranfire@gmail.com</a></p>
+        <p class="small">SIC: 53202 • 49410 • 52290</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>PRIMEPATH TRANSPORT LTD</strong> — Road Freight • Courier & Parcel • Logistics Support<br>
+    56 Lindon Road, Luton, LU4 9QZ, United Kingdom • 07407 500996 / +44 7407 500996 • dhineswaranfire@gmail.com<br>
+    © <span id="year"></span> PRIMEPATH TRANSPORT LTD. All rights reserved.
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a class="whatsapp-fab" href="https://wa.me/447407500996?text=Hello%20PrimePath%20Transport%20Ltd%2C%20I%20need%20a%20quote." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.56 4.18 1.62 6L4 29l8.16-1.58c1.76.96 3.74 1.46 5.88 1.46 6.64 0 12.04-5.4 12.04-12.04S22.68 3 16.04 3zm0 21.9c-1.82 0-3.6-.48-5.16-1.4l-.36-.22-4.84.94.94-4.72-.24-.38A9.86 9.86 0 016.14 15c0-5.46 4.44-9.9 9.9-9.9s9.9 4.44 9.9 9.9-4.44 9.9-9.9 9.9zm5.44-7.4c-.3-.16-1.78-.88-2.06-.98-.28-.1-.48-.16-.68.16-.2.3-.78.98-.96 1.18-.18.2-.36.22-.66.08-.3-.16-1.26-.46-2.4-1.48-.88-.78-1.48-1.74-1.66-2.04-.18-.3-.02-.46.14-.62.14-.14.3-.36.46-.54.14-.18.2-.3.3-.5.1-.2.06-.38-.02-.54-.08-.16-.68-1.64-.94-2.24-.24-.58-.5-.5-.68-.5h-.58c-.2 0-.52.08-.8.38-.28.3-1.06 1.04-1.06 2.54s1.08 2.94 1.24 3.14c.16.2 2.14 3.28 5.18 4.6.72.3 1.28.48 1.72.62.72.22 1.38.18 1.9.1.58-.08 1.78-.72 2.04-1.42.26-.7.26-1.3.18-1.42-.08-.12-.28-.2-.58-.36z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<!-- AI Assistant -->
+<button class="ai-fab" id="aiToggle" aria-label="Open AI assistant">🤖 AI Assistant</button>
+<div class="ai-panel glass" id="aiPanel" role="dialog" aria-label="PrimePath AI Assistant">
+  <div class="ai-head">
+    <span>PrimePath AI Assistant</span>
+    <button id="aiClose" aria-label="Close assistant">×</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="msg bot">Hello 👋 I’m the PrimePath AI-style assistant. Ask me about quotes, services, vehicles, tracking, contact or reviews.</div>
+  </div>
+  <div class="ai-quick">
+    <button onclick="openQuoteForm()">Open quote form</button>
+    <button onclick="sendAi('Services')">Services</button>
+    <button onclick="sendAi('Vehicles')">Vehicles</button>
+    <button onclick="sendAi('Tracking')">Tracking</button>
+    <button onclick="sendAi('Contact')">Contact</button>
+  </div>
+  <div class="ai-input">
+    <input id="aiInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendAi()" />
+    <button onclick="sendAi()">Send</button>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="modal-close" id="lightboxClose" aria-label="Close preview">×</button>
+  <button class="modal-nav prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+  <img id="lightboxImg" alt="" />
+  <button class="modal-nav next" id="lightboxNext" aria-label="Next image">›</button>
+</div>
+
+<!-- Cookie -->
+<div class="cookie glass" id="cookie">
+  <span>This site uses local browser storage for reviews, accent theme and cookie preference. No tracking ads are included in this demo.</span>
+  <button id="cookieAccept">Accept</button>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* YEAR */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* TOAST */
+  window.toast = function(msg){
+    const wrap = document.getElementById('toasts');
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    wrap.appendChild(t);
+    setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateY(-6px)'; setTimeout(()=>t.remove(),300); }, 3200);
+  };
+
+  /* SCROLL BAR */
+  const bar = document.getElementById('scrollBar');
+  window.addEventListener('scroll', ()=>{
+    const h = document.documentElement;
+    const sc = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    bar.style.width = (sc * 100) + '%';
+  }, {passive:true});
+
+  /* MOBILE MENU */
+  const nav = document.getElementById('nav');
+  document.getElementById('menuBtn').addEventListener('click', ()=> nav.classList.toggle('open'));
+  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', ()=> nav.classList.remove('open')));
+
+  /* ACCENT THEME */
+  const accentBtns = document.querySelectorAll('[data-accent-btn]');
+  function applyAccent(name){
+    document.body.dataset.accent = name === 'cyan' ? '' : name;
+    accentBtns.forEach(b => b.classList.toggle('active', b.dataset.accentBtn === name));
+    try { localStorage.setItem('pp_accent', name); } catch(e){}
+  }
+  accentBtns.forEach(b => b.addEventListener('click', ()=> applyAccent(b.dataset.accentBtn)));
+  try { applyAccent(localStorage.getItem('pp_accent') || 'cyan'); } catch(e){ applyAccent('cyan'); }
+
+  /* CANVAS PARTICLES */
+  (function canvasBg(){
+    const c = document.getElementById('bgCanvas');
+    if(!c) return;
+    const ctx = c.getContext('2d');
+    let w, h, particles = [], raf = null;
+    const isSmall = () => window.innerWidth < 700;
+    function resize(){
+      w = c.width = window.innerWidth * devicePixelRatio;
+      h = c.height = window.innerHeight * devicePixelRatio;
+      c.style.width = window.innerWidth + 'px';
+      c.style.height = window.innerHeight + 'px';
+      const count = isSmall() ? 28 : 64;
+      particles = Array.from({length:count}, ()=>({
+        x: Math.random()*w, y: Math.random()*h,
+        vx: (Math.random()-.5)*.35, vy: (Math.random()-.5)*.35,
+        r: Math.random()*1.6+.6
+      }));
+    }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      ctx.lineWidth = 1 * devicePixelRatio;
+      for(let i=0;i<particles.length;i++){
+        const p = particles[i];
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * devicePixelRatio, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(0,229,255,.55)';
+        ctx.fill();
+        for(let j=i+1;j<particles.length;j++){
+          const q = particles[j];
+          const dx = p.x-q.x, dy = p.y-q.y;
+          const d = Math.sqrt(dx*dx+dy*dy);
+          if(d < 150 * devicePixelRatio){
+            ctx.beginPath();
+            ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+            ctx.strokeStyle = 'rgba(0,229,255,' + (0.12 * (1 - d/(150*devicePixelRatio))) + ')';
+            ctx.stroke();
+          }
+        }
+      }
+    }
+    function tick(){
+      for(const p of particles){
+        p.x += p.vx * devicePixelRatio;
+        p.y += p.vy * devicePixelRatio;
+        if(p.x < 0 || p.x > w) p.vx *= -1;
+        if(p.y < 0 || p.y > h) p.vy *= -1;
+      }
+      draw();
+      raf = requestAnimationFrame(tick);
+    }
+    resize();
+    if(reduceMotion){ draw(); } else { tick(); }
+    let resizeTimer;
+    window.addEventListener('resize', ()=>{
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(()=>{
+        cancelAnimationFrame(raf);
+        resize();
+        if(reduceMotion){ draw(); } else { tick(); }
+      }, 200);
+    });
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.hidden){ cancelAnimationFrame(raf); }
+      else if(!reduceMotion){ tick(); }
+    });
+  })();
+
+  /* CAROUSEL — AUTO EVERY 3 SECONDS */
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('dots');
+  const carousel = document.getElementById('carousel');
+  let current = 0, carouselTimer = null;
+  const AUTO_MS = 3000;
+
+  slides.forEach((_, i)=>{
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i===0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to slide ' + (i+1));
+    dot.addEventListener('click', ()=>{ showSlide(i); restartCarousel(); });
+    dotsWrap.appendChild(dot);
+  });
+  const dots = Array.from(document.querySelectorAll('.dot'));
+
+  function showSlide(index){
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s,i)=> s.classList.toggle('active', i===current));
+    dots.forEach((d,i)=> d.classList.toggle('active', i===current));
+  }
+  function nextSlide(){ showSlide(current + 1); }
+  function prevSlide(){ showSlide(current - 1); }
+  function startCarousel(){ carouselTimer = setInterval(nextSlide, AUTO_MS); }
+  function stopCarousel(){ clearInterval(carouselTimer); }
+  function restartCarousel(){ stopCarousel(); startCarousel(); }
+
+  document.getElementById('nextBtn').addEventListener('click', ()=>{ nextSlide(); restartCarousel(); });
+  document.getElementById('prevBtn').addEventListener('click', ()=>{ prevSlide(); restartCarousel(); });
+  carousel.addEventListener('mouseenter', stopCarousel);
+  carousel.addEventListener('mouseleave', startCarousel);
+
+  let touchX = null;
+  carousel.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, {passive:true});
+  carousel.addEventListener('touchend', e => {
+    if(touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if(Math.abs(dx) > 40){ dx < 0 ? nextSlide() : prevSlide(); restartCarousel(); }
+    touchX = null;
+  }, {passive:true});
+  startCarousel();
+
+  /* REVEAL */
+  const revealEls = document.querySelectorAll('.reveal');
+  if(reduceMotion || !('IntersectionObserver' in window)){
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    revealEls.forEach(el => obs.observe(el));
+  }
+
+  /* COUNTERS */
+  const counters = document.querySelectorAll('[data-count]');
+  function animateCounter(el){
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    if(reduceMotion){ el.textContent = target + suffix; return; }
+    const start = performance.now();
+    const dur = 1200;
+    function frame(now){
+      const p = Math.min(1, (now-start)/dur);
+      const val = Math.round(target * (1 - Math.pow(1-p, 3)));
+      el.textContent = val + suffix;
+      if(p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if('IntersectionObserver' in window){
+    const cObs = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){ animateCounter(en.target); cObs.unobserve(en.target); }
+      });
+    }, {threshold:.5});
+    counters.forEach(c => cObs.observe(c));
+  } else { counters.forEach(animateCounter); }
+
+  /* LIVE UK CLOCK */
+  const clockEl = document.getElementById('ukClock');
+  const dateEl = document.getElementById('ukDate');
+  function updateClock(){
+    const now = new Date();
+    try {
+      clockEl.textContent = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', hour:'2-digit', minute:'2-digit', second:'2-digit'}).format(now);
+      dateEl.textContent = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', weekday:'long', day:'2-digit', month:'long', year:'numeric'}).format(now);
+    } catch(e){
+      clockEl.textContent = now.toLocaleTimeString('en-GB');
+      dateEl.textContent = now.toLocaleDateString('en-GB');
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* QUOTE BUILDER */
+  const quoteIds = ['service','vehicle','collection','delivery','goods','weight','date','frequency','name','phone','email','notes'];
+  const essentialIds = ['service','vehicle','collection','delivery','goods','weight','name','phone'];
+  const $ = id => document.getElementById(id);
+
+  function val(id){ return ($(id)?.value || '').trim(); }
+
+  function buildQuoteText(){
+    return [
+      'Hello PRIMEPATH TRANSPORT LTD,',
+      'I would like a quote.',
+      '',
+      'Service: ' + val('service'),
+      'Vehicle: ' + val('vehicle'),
+      'Collection postcode: ' + (val('collection') || 'Not provided'),
+      'Delivery postcode: ' + (val('delivery') || 'Not provided'),
+      'Goods: ' + (val('goods') || 'Not provided'),
+      'Weight/pallets: ' + (val('weight') || 'Not provided'),
+      'Ready date: ' + (val('date') || 'Not provided'),
+      'Frequency: ' + val('frequency'),
+      'Name: ' + (val('name') || 'Not provided'),
+      'Phone: ' + (val('phone') || 'Not provided'),
+      'Email: ' + (val('email') || 'Not provided'),
+      'Notes: ' + (val('notes') || 'None'),
+      '',
+      'Sent from the PrimePath website.'
+    ].join('\n');
+  }
+
+  function updateQuote(){
+    const text = buildQuoteText();
+    $('quoteSummary').textContent = text;
+    const missing = essentialIds.filter(id => !val(id));
+    const filled = essentialIds.length - missing.length;
+    const pct = Math.round((filled / essentialIds.length) * 100);
+    $('quoteProgress').style.width = pct + '%';
+    $('quoteReadiness').textContent = 'Readiness: ' + pct + '% — ' + filled + ' of ' + essentialIds.length + ' essential details' +
+      (missing.length ? ' (missing: ' + missing.map(m => m.replace(/([A-Z])/g,' $1')).join(', ') + ')' : ' — ready to send.');
+    return {text, missing, pct};
+  }
+
+  quoteIds.forEach(id => {
+    const el = $(id);
+    if(el){ el.addEventListener('input', updateQuote); el.addEventListener('change', updateQuote); }
+  });
+  updateQuote();
+
+  function validateQuote(){
+    const {missing} = updateQuote();
+    if(missing.length){
+      const first = $(missing[0]);
+      first?.scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(()=> first?.focus(), 350);
+      toast('Please complete: ' + missing.join(', '));
+      return false;
+    }
+    return true;
+  }
+
+  window.sendQuoteWhatsApp = function(){
+    if(!validateQuote()) return;
+    const text = buildQuoteText();
+    window.open('https://wa.me/447407500996?text=' + encodeURIComponent(text), '_blank');
+  };
+  window.sendQuoteEmail = function(){
+    if(!validateQuote()) return;
+    const text = buildQuoteText();
+    const subject = encodeURIComponent('Quote request — PRIMEPATH TRANSPORT LTD');
+    window.location.href = 'mailto:dhineswaranfire@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(text);
+  };
+  window.copyQuote = async function(){
+    const text = buildQuoteText();
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Quote summary copied.');
+    } catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Quote summary copied.'); }
+      catch(err){ toast('Copy failed — please select the summary manually.'); }
+      ta.remove();
+    }
+  };
+  window.openQuoteForm = function(){
+    document.getElementById('quote').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=> $('service')?.focus(), 500);
+  };
+
+  /* REVIEWS */
+  const REVIEW_KEY = 'primepath_reviews_v1';
+  let reviews = [];
+  try { reviews = JSON.parse(localStorage.getItem(REVIEW_KEY) || '[]'); } catch(e){ reviews = []; }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function setStars(value){
+    $('ratingValue').value = value;
+    document.querySelectorAll('#starPicker button').forEach(b=>{
+      b.classList.toggle('on', Number(b.dataset.star) <= value);
+    });
+  }
+  document.querySelectorAll('#starPicker button').forEach(b=>{
+    b.addEventListener('click', ()=> setStars(Number(b.dataset.star)));
+  });
+  setStars(5);
+
+  function renderReviews(){
+    const list = $('reviewList');
+    const avgEl = $('reviewAverage');
+    const filter = $('reviewFilter').value;
+    const filtered = filter === 'all' ? reviews : reviews.filter(r => r.rating === Number(filter));
+    if(!reviews.length){
+      list.innerHTML = '<p class="small">No reviews yet. Be the first to review PRIMEPATH TRANSPORT LTD.</p>';
+      avgEl.textContent = '';
+      return;
+    }
+    if(!filtered.length){
+      list.innerHTML = '<p class="small">No reviews match this filter.</p>';
+    } else {
+      list.innerHTML = filtered.map(r => `
+        <div class="review-item">
+          <strong>${esc(r.name)}</strong>
+          <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+          <p class="small" style="margin:8px 0 0">${esc(r.text)}</p>
+          <div class="review-meta">${esc(r.date)}</div>
+        </div>
+      `).join('');
+    }
+    const avg = reviews.reduce((a,r)=>a+r.rating,0) / reviews.length;
+    avgEl.textContent = `Average rating: ${avg.toFixed(1)} / 5 from ${reviews.length} review(s).`;
+  }
+
+  $('reviewFilter').addEventListener('change', renderReviews);
+
+  $('reviewForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = $('reviewName').value.trim();
+    const text = $('reviewText').value.trim();
+    const rating = Number($('ratingValue').value) || 5;
+    if(!name || !text){ toast('Please add your name and review text.'); return; }
+    reviews.unshift({ name, rating, text, date: new Date().toLocaleDateString('en-GB') });
+    try { localStorage.setItem(REVIEW_KEY, JSON.stringify(reviews)); } catch(err){}
+    this.reset();
+    setStars(5);
+    renderReviews();
+    toast('Thank you — your review has been saved in this browser.');
+    addAi('bot', 'Thank you for your review! It has been saved in this browser for the demo.');
+  });
+  renderReviews();
+
+  /* LIGHTBOX */
+  const galleryImgs = Array.from(document.querySelectorAll('.gallery-grid img'));
+  const lightbox = $('lightbox');
+  const lightboxImg = $('lightboxImg');
+  let lightboxIndex = 0;
+
+  function openLightbox(i){
+    lightboxIndex = (i + galleryImgs.length) % galleryImgs.length;
+    const img = galleryImgs[lightboxIndex];
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  galleryImgs.forEach((img, i)=>{
+    img.parentElement.addEventListener('click', ()=> openLightbox(i));
+  });
+  $('lightboxClose').addEventListener('click', closeLightbox);
+  $('lightboxPrev').addEventListener('click', ()=> openLightbox(lightboxIndex - 1));
+  $('lightboxNext').addEventListener('click', ()=> openLightbox(lightboxIndex + 1));
+  lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e=>{
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
+    if(e.key === 'ArrowRight') openLightbox(lightboxIndex + 1);
+  });
+
+  /* AI ASSISTANT */
+  const aiPanel = $('aiPanel');
+  const aiMessages = $('aiMessages');
+  const aiInput = $('aiInput');
+
+  $('aiToggle').addEventListener('click', ()=> aiPanel.classList.toggle('open'));
+  $('aiClose').addEventListener('click', ()=> aiPanel.classList.remove('open'));
+
+  window.addAi = function(role, text){
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+    div.textContent = text;
+    aiMessages.appendChild(div);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+    return div;
+  };
+
+  function aiReply(question){
+    const q = question.toLowerCase();
+    if(/\b(hi|hello|hey|good morning|good afternoon)\b/.test(q)){
+      return 'Hello! I can help with quotes, road freight, courier/parcel services, logistics support, vehicles, tracking, contact details and reviews.';
+    }
+    if(q.includes('quote') || q.includes('price') || q.includes('cost')){
+      return 'Use the Get Quote form on this page: choose service, vehicle, postcodes, goods and weight. Then tap “Get Quote on WhatsApp” or “Email Quote Request”. For immediate help, WhatsApp +44 7407 500996. Final pricing depends on route, weight, vehicle and timing.';
+    }
+    if(q.includes('courier') || q.includes('parcel')){
+      return 'Courier & Parcel Services (SIC 53202): express collection/delivery, business dispatch, parcels and urgent same-day options. Share collection/delivery postcodes and parcel details for a quote.';
+    }
+    if(q.includes('freight') || q.includes('haulage') || q.includes('pallet')){
+      return 'Road Freight & Haulage (SIC 49410): full/part loads, palletised goods and UK-wide distribution. Tell us collection/delivery postcodes, weight/pallets and vehicle needs.';
+    }
+    if(q.includes('logistics') || q.includes('support')){
+      return 'Logistics & Transport Support (SIC 52290): dispatch coordination, route planning and transport administration support.';
+    }
+    if(q.includes('vehicle') || q.includes('van') || q.includes('truck')){
+      return 'Vehicle options include Sprinter van, Luton van, 7.5t, 18t and 26t/artic. If unsure, choose “Not sure — advise me” in the quote form.';
+    }
+    if(q.includes('track') || q.includes('tracking')){
+      return 'This website does not have live GPS tracking. Send your consignment/reference number and collection postcode to WhatsApp +44 7407 500996 or email dhineswaranfire@gmail.com and the team will assist.';
+    }
+    if(q.includes('contact') || q.includes('phone') || q.includes('call') || q.includes('whatsapp')){
+      return 'Phone: 07407 500996 (UK) or +44 7407 500996. WhatsApp: +44 7407 500996. Email: dhineswaranfire@gmail.com.';
+    }
+    if(q.includes('address') || q.includes('where') || q.includes('luton')){
+      return 'Address: 56 Lindon Road, Luton, LU4 9QZ, United Kingdom.';
+    }
+    if(q.includes('area') || q.includes('cover') || q.includes('uk')){
+      return 'Based in Luton, LU4 9QZ, serving UK road freight and courier routes subject to arrangement. Share postcodes for confirmation.';
+    }
+    if(q.includes('hour') || q.includes('open') || q.includes('available')){
+      return 'Availability depends on the service. Message WhatsApp +44 7407 500996 or email dhineswaranfire@gmail.com for current dispatch times.';
+    }
+    if(q.includes('review')){
+      return 'You can leave a star rating in the Reviews section. Reviews are stored in this browser for the demo; for public reviews, connect a backend or Google Reviews.';
+    }
+    if(q.includes('sic')){
+      return 'SIC codes: 49410 — Freight transport by road; 53202 — Other postal and courier activities; 52290 — Other transportation support activities.';
+    }
+    if(q.includes('human') || q.includes('speak') || q.includes('person')){
+      return 'Tap the green WhatsApp button or call 07407 500996 to speak with the team.';
+    }
+    return 'I can help with quotes, road freight, courier/parcel, logistics support, vehicles, tracking, contact details and reviews. Try one of the quick buttons below.';
+  }
+
+  window.sendAi = function(preset){
+    const text = (preset || aiInput.value || '').trim();
+    if(!text) return;
+    addAi('user', text);
+    aiInput.value = '';
+    const typing = addAi('bot', 'Assistant is typing…');
+    typing.classList.add('typing');
+    setTimeout(()=>{
+      typing.remove();
+      addAi('bot', aiReply(text));
+    }, 550);
+  };
+
+  /* COOKIE */
+  const cookie = $('cookie');
+  let cookieOk = false;
+  try { cookieOk = localStorage.getItem('pp_cookie_ok') === '1'; } catch(e){}
+  if(!cookieOk) setTimeout(()=> cookie.classList.add('show'), 700);
+  $('cookieAccept').addEventListener('click', ()=>{
+    try { localStorage.setItem('pp_cookie_ok','1'); } catch(e){}
+    cookie.classList.remove('show');
+  });
+
+})();
+</script>
+</body>
+</html>
