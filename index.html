@@ -49,6 +49,7 @@
   }
   body[data-accent="violet"]{--accent:#C084FC;--accent2:#2F6FED;--glow:0 0 32px rgba(192,132,252,.24);}
   body[data-accent="lime"]{--accent:#84CC16;--accent2:#0EA5E9;--glow:0 0 32px rgba(132,204,22,.20);}
+  body[data-accent="blue"]{--accent:#2F6FED;--accent2:#F6B73C;--glow:0 0 32px rgba(47,111,237,.26);}
 
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -126,6 +127,7 @@
   .accent-wrap{display:flex;align-items:center;gap:6px;padding-left:8px;border-left:1px solid var(--border)}
   .accent-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
   .accent-dot[data-accent-btn="amber"]{background:#F6B73C}
+  .accent-dot[data-accent-btn="blue"]{background:#2F6FED}
   .accent-dot[data-accent-btn="violet"]{background:#C084FC}
   .accent-dot[data-accent-btn="lime"]{background:#84CC16}
   .accent-dot.active{border-color:#fff;box-shadow:0 0 12px var(--accent)}
@@ -279,10 +281,7 @@
   #toasts{position:fixed;top:86px;right:18px;z-index:100;display:flex;flex-direction:column;gap:8px;pointer-events:none}
   .toast{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(7,10,18,.9);backdrop-filter:blur(12px);box-shadow:var(--glow);font-size:13px;max-width:320px;transition:.3s}
 
-  /* IMAGE MANAGER */
-  .img-banner{position:fixed;left:50%;top:82px;transform:translateX(-50%);z-index:85;display:none;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:10px 14px;border-radius:999px;border:1px solid var(--accent);background:rgba(7,10,18,.92);backdrop-filter:blur(14px);box-shadow:var(--glow);font-size:13px;font-weight:800;color:#fff7e6;max-width:calc(100vw - 24px)}
-  .img-banner.show{display:flex}
-  .img-banner button{padding:7px 12px;border-radius:999px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#08101f;font-weight:900;cursor:pointer}
+  /* OWNER BAKE MODAL (only visible with ?owner=1) */
   .img-modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(4,6,12,.92);backdrop-filter:blur(12px);padding:20px}
   .img-modal.open{display:grid}
   .img-mgr{width:min(920px,100%);max-height:92vh;overflow:auto;padding:22px;border-radius:22px}
@@ -313,7 +312,6 @@
     .ai-panel{right:12px;bottom:140px;width:calc(100vw - 24px);height:min(560px,calc(100vh - 170px))}
     .cookie{left:12px;right:12px;bottom:150px;max-width:none}
     .stat b{font-size:26px}
-    .img-banner{top:76px;border-radius:16px}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -343,9 +341,9 @@
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <button class="btn small-btn" id="openImgMgrNav" type="button">📷 Images</button>
       <span class="accent-wrap" aria-label="Accent colour">
         <button class="accent-dot active" data-accent-btn="amber" aria-label="Amber theme"></button>
+        <button class="accent-dot" data-accent-btn="blue" aria-label="Blue theme"></button>
         <button class="accent-dot" data-accent-btn="violet" aria-label="Violet theme"></button>
         <button class="accent-dot" data-accent-btn="lime" aria-label="Lime theme"></button>
       </span>
@@ -353,12 +351,6 @@
     </nav>
   </div>
 </header>
-
-<!-- Missing images banner -->
-<div class="img-banner" id="imgBanner">
-  <span>📷 Business photos not found on this computer. Load your 6 images once — they will appear everywhere.</span>
-  <button type="button" id="openImgMgrBanner">Load Images</button>
-</div>
 
 <main>
   <!-- HERO -->
@@ -796,7 +788,7 @@
   <!-- GALLERY -->
   <section id="gallery" class="wrap">
     <h2 class="section-title reveal">Fleet & <span>operations gallery</span></h2>
-    <p class="section-sub reveal">All six supplied business images are included on the homepage and rotate automatically every 3 seconds in the hero carousel. Click any image to enlarge. If photos do not show, click 📷 Images and select your 6 photos once.</p>
+    <p class="section-sub reveal">All six supplied business images are built into the homepage and rotate automatically every 3 seconds in the hero carousel. Click any image to enlarge.</p>
     <div class="gallery-grid reveal">
       <figure><img data-img="depot" alt="Depot fleet yard" loading="lazy"><figcaption>Depot & fleet yard</figcaption></figure>
       <figure><img data-img="highway" alt="Highway haulage" loading="lazy"><figcaption>Road freight on motorway</figcaption></figure>
@@ -964,36 +956,39 @@
   <button class="modal-nav next" id="lightboxNext" aria-label="Next image">›</button>
 </div>
 
-<!-- Image Manager Modal -->
-<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Load business images">
+<!-- OWNER BAKE MODAL (Open with ?owner=1) -->
+<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Owner image baking tool">
   <div class="glass img-mgr">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <div>
-        <h3>📷 Load Your Business Images</h3>
+        <h3>🔧 Owner Tool — Build Images Into HTML</h3>
         <p class="small" style="margin:4px 0 0">
-          Choose your 6 photos once. They are saved in this browser and appear in the carousel, gallery and logo automatically.
+          This tool is only visible with <code>?owner=1</code> in the URL. Select your 6 images once, then download the final HTML with images permanently embedded.
         </p>
       </div>
-      <button class="btn small-btn" id="imgMgrClose" type="button">Done</button>
+      <button class="btn small-btn" id="imgMgrClose" type="button">Close</button>
     </div>
 
     <div class="hero-actions" style="margin-top:14px">
-      <button class="btn primary small-btn" type="button" id="autoLoadBtn">Auto-Load 6 Images (select all)</button>
-      <button class="btn small-btn" type="button" id="clearImgsBtn">Reset saved images</button>
+      <button class="btn primary small-btn" type="button" id="autoLoadBtn">Select 6 Images</button>
+      <button class="btn primary small-btn" type="button" id="bakeDownloadBtn">⬇ Download Final HTML (Images Built-In)</button>
+      <button class="btn small-btn" type="button" id="clearImgsBtn">Reset Preview</button>
       <input type="file" id="multiFile" accept="image/*" multiple hidden />
     </div>
 
     <div class="slot-grid" id="slotGrid"></div>
     <p class="small" style="margin-top:12px">
-      Tip: you can also put the 6 image files in an <code>assets</code> folder next to this HTML file using the names
-      <code>primepath-01-depot-fleet.jpg</code> … <code>primepath-06-ppt-fleet.jpg</code> and they will load automatically.
+      Or host the files in an <code>assets</code> folder next to this HTML using:
+      <code>primepath-01-depot-fleet.jpg</code>, <code>primepath-02-highway-haulage.jpg</code>,
+      <code>primepath-03-courier-parcel.jpg</code>, <code>primepath-04-control-room.jpg</code>,
+      <code>primepath-05-logo.jpg</code>, <code>primepath-06-ppt-fleet.jpg</code>.
     </p>
   </div>
 </div>
 
 <!-- Cookie -->
 <div class="cookie glass" id="cookie">
-  <span>This site uses local browser storage for reviews, accent theme, saved images and cookie preference. No tracking ads are included in this demo.</span>
+  <span>This site uses local browser storage for reviews, accent theme and cookie preference. No tracking ads are included in this demo.</span>
   <button id="cookieAccept">Accept</button>
 </div>
 
@@ -1002,6 +997,7 @@
 <script>
 (function(){
   "use strict";
+  const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -1035,7 +1031,9 @@
   accentBtns.forEach(b => b.addEventListener('click', ()=> applyAccent(b.dataset.accentBtn)));
   try { applyAccent(localStorage.getItem('pp_accent') || 'amber'); } catch(e){ applyAccent('amber'); }
 
-  /* ============ IMAGE SYSTEM ============ */
+  /* ============ BUILT-IN IMAGE SYSTEM ============ */
+  /*__BUILTIN_IMAGES_START__*/ window.BUILTIN_IMAGES = {}; /*__BUILTIN_IMAGES_END__*/
+
   const IMG_KEYS = ['depot','highway','courier','control','logo','ppt'];
   const IMG_LABELS = {
     depot: 'Depot & Fleet Yard',
@@ -1046,83 +1044,21 @@
     ppt: 'PTT Branded Fleet'
   };
   const IMG_CANDIDATES = {
-    depot: ['assets/primepath-01-depot-fleet.jpg','primepath-01-depot-fleet.jpg','assets/01-depot-fleet.jpg','01-depot-fleet.jpg'],
-    highway: ['assets/primepath-02-highway-haulage.jpg','primepath-02-highway-haulage.jpg','assets/02-highway-haulage.jpg','02-highway-haulage.jpg'],
-    courier: ['assets/primepath-03-courier-parcel.jpg','primepath-03-courier-parcel.jpg','assets/03-courier-parcel.jpg','03-courier-parcel.jpg'],
-    control: ['assets/primepath-04-control-room.jpg','primepath-04-control-room.jpg','assets/04-control-room.jpg','04-control-room.jpg'],
-    logo: ['assets/primepath-05-logo.jpg','primepath-05-logo.jpg','assets/05-logo.jpg','05-logo.jpg'],
-    ppt: ['assets/primepath-06-ppt-fleet.jpg','primepath-06-ppt-fleet.jpg','assets/06-ppt-fleet.jpg','06-ppt-fleet.jpg']
+    depot: ['assets/primepath-01-depot-fleet.jpg','primepath-01-depot-fleet.jpg'],
+    highway: ['assets/primepath-02-highway-haulage.jpg','primepath-02-highway-haulage.jpg'],
+    courier: ['assets/primepath-03-courier-parcel.jpg','primepath-03-courier-parcel.jpg'],
+    control: ['assets/primepath-04-control-room.jpg','primepath-04-control-room.jpg'],
+    logo: ['assets/primepath-05-logo.jpg','primepath-05-logo.jpg'],
+    ppt: ['assets/primepath-06-ppt-fleet.jpg','primepath-06-ppt-fleet.jpg']
   };
 
   const IMG_PLACEHOLDER = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">'+
     '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1627"/><stop offset="1" stop-color="#182542"/></linearGradient></defs>'+
     '<rect width="1200" height="800" fill="url(#g)"/>'+
-    '<g fill="none" stroke="#F6B73C" stroke-width="3" opacity="0.5"><rect x="420" y="280" width="360" height="240" rx="24"/><circle cx="510" cy="400" r="40"/><path d="M570 470 l70 -80 60 60 50 -40 70 80"/></g>'+
-    '<text x="600" y="590" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#F6B73C" text-anchor="middle">PRIMEPATH TRANSPORT</text>'+
-    '<text x="600" y="635" font-family="Arial, sans-serif" font-size="20" fill="#A7B4C8" text-anchor="middle">Click “Load Images” to add your business photo</text>'+
+    '<text x="600" y="400" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#F6B73C" text-anchor="middle">PRIMEPATH TRANSPORT</text>'+
     '</svg>'
   );
-
-  const DB_NAME = 'primepath_assets_db';
-  const STORE = 'imgs';
-  let dbPromise = null;
-
-  function openDB(){
-    if(dbPromise) return dbPromise;
-    dbPromise = new Promise((resolve)=>{
-      if(!('indexedDB' in window)) return resolve(null);
-      try{
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = ()=>{
-          const db = req.result;
-          if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
-        };
-        req.onsuccess = ()=> resolve(req.result);
-        req.onerror = ()=> resolve(null);
-      }catch(e){ resolve(null); }
-    });
-    return dbPromise;
-  }
-
-  async function idbGet(key){
-    const db = await openDB();
-    if(!db) return null;
-    return new Promise((resolve)=>{
-      try{
-        const tx = db.transaction(STORE, 'readonly');
-        const req = tx.objectStore(STORE).get(key);
-        req.onsuccess = ()=> resolve(req.result || null);
-        req.onerror = ()=> resolve(null);
-      }catch(e){ resolve(null); }
-    });
-  }
-
-  async function idbSet(key, value){
-    const db = await openDB();
-    if(!db) return false;
-    return new Promise((resolve)=>{
-      try{
-        const tx = db.transaction(STORE, 'readwrite');
-        tx.objectStore(STORE).put(value, key);
-        tx.oncomplete = ()=> resolve(true);
-        tx.onerror = ()=> resolve(false);
-      }catch(e){ resolve(false); }
-    });
-  }
-
-  async function idbClear(){
-    const db = await openDB();
-    if(!db) return;
-    return new Promise((resolve)=>{
-      try{
-        const tx = db.transaction(STORE, 'readwrite');
-        tx.objectStore(STORE).clear();
-        tx.oncomplete = ()=> resolve();
-        tx.onerror = ()=> resolve();
-      }catch(e){ resolve(); }
-    });
-  }
 
   const resolvedCache = {};
 
@@ -1138,7 +1074,6 @@
   function applyImg(key, src){
     document.querySelectorAll('img[data-img="' + key + '"]').forEach(img=>{
       img.src = src;
-      img.dataset.failed = '';
     });
     if(key === 'logo'){
       const fav = document.querySelector('link[rel="icon"]');
@@ -1148,8 +1083,12 @@
 
   async function resolveKey(key){
     if(resolvedCache[key] !== undefined) return resolvedCache[key];
-    const stored = await idbGet(key);
-    if(stored){ resolvedCache[key] = stored; return stored; }
+    // 1. Embedded Base64 in HTML (always works for every customer)
+    if(window.BUILTIN_IMAGES && window.BUILTIN_IMAGES[key]){
+      resolvedCache[key] = window.BUILTIN_IMAGES[key];
+      return resolvedCache[key];
+    }
+    // 2. assets folder next to HTML
     const list = IMG_CANDIDATES[key] || [];
     for(const url of list){
       const ok = await testImage(url);
@@ -1160,24 +1099,19 @@
   }
 
   async function initImages(){
-    let anyMissing = false;
     for(const key of IMG_KEYS){
       const src = await resolveKey(key);
-      if(src){
-        applyImg(key, src);
-      } else {
-        applyImg(key, IMG_PLACEHOLDER);
-        document.querySelectorAll('img[data-img="' + key + '"]').forEach(i=> i.dataset.failed='1');
-        anyMissing = true;
-      }
+      applyImg(key, src || IMG_PLACEHOLDER);
     }
-    if(anyMissing) document.getElementById('imgBanner').classList.add('show');
     updateSlotPreviews();
   }
 
+  /* ============ OWNER BAKE TOOL (only visible with ?owner=1) ============ */
+  const isOwner = /[?&]owner=1\b/.test(location.search);
+
   function compressImage(file, maxSize, quality){
-    maxSize = maxSize || 1500;
-    quality = quality || 0.82;
+    maxSize = maxSize || 1400;
+    quality = quality || 0.80;
     return new Promise((resolve, reject)=>{
       const reader = new FileReader();
       reader.onload = ()=>{
@@ -1192,11 +1126,8 @@
           canvas.width = w; canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          try {
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          } catch(e){
-            resolve(reader.result);
-          }
+          try { resolve(canvas.toDataURL('image/jpeg', quality)); }
+          catch(e){ resolve(reader.result); }
         };
         img.onerror = ()=> resolve(reader.result);
         img.src = reader.result;
@@ -1206,50 +1137,40 @@
     });
   }
 
-  async function saveSlotImage(key, file){
-    if(!file) return;
-    toast('Processing ' + IMG_LABELS[key] + '...');
-    const dataUrl = await compressImage(file);
-    await idbSet(key, dataUrl);
-    resolvedCache[key] = dataUrl;
-    applyImg(key, dataUrl);
-    updateSlotPreviews();
-    document.getElementById('imgBanner').classList.remove('show');
-    toast(IMG_LABELS[key] + ' updated.');
+  function autoAssignKey(filename, used){
+    const name = (filename || '').toLowerCase();
+    let key = null;
+    if(/depot|yard/.test(name)) key = 'depot';
+    else if(/highway|motorway|haul|truck/.test(name)) key = 'highway';
+    else if(/courier|parcel|dispatch|load/.test(name)) key = 'courier';
+    else if(/control|office|room|ops|desk/.test(name)) key = 'control';
+    else if(/logo|brand|icon/.test(name)) key = 'logo';
+    else if(/ppt|ptt|fleet/.test(name)) key = 'ppt';
+    if(!key || used.has(key)) key = IMG_KEYS.find(k=> !used.has(k));
+    return key;
   }
 
-  async function handleMultiFiles(files){
+  async function handleFiles(files){
     const arr = Array.from(files).filter(f=> f.type.startsWith('image/'));
     if(!arr.length) return;
-    arr.sort((a,b)=> a.name.localeCompare(b.name, undefined, {numeric:true}));
     const used = new Set();
     for(const f of arr){
       if(used.size >= IMG_KEYS.length) break;
-      const name = f.name.toLowerCase();
-      let key = null;
-      if(/depot|yard/.test(name)) key = 'depot';
-      else if(/highway|motorway|haul|truck/.test(name)) key = 'highway';
-      else if(/courier|parcel|dispatch/.test(name)) key = 'courier';
-      else if(/control|office|room|ops/.test(name)) key = 'control';
-      else if(/logo|brand/.test(name)) key = 'logo';
-      else if(/ppt|ptt/.test(name)) key = 'ppt';
-      if(!key || used.has(key)){
-        key = IMG_KEYS.find(k=> !used.has(k));
-      }
+      const key = autoAssignKey(f.name, used);
       if(!key) break;
       used.add(key);
       const dataUrl = await compressImage(f);
-      await idbSet(key, dataUrl);
+      window.BUILTIN_IMAGES[key] = dataUrl;
       resolvedCache[key] = dataUrl;
       applyImg(key, dataUrl);
     }
     updateSlotPreviews();
-    document.getElementById('imgBanner').classList.remove('show');
-    toast('Images loaded and saved.');
+    toast('Images selected. Click "Download Final HTML" to bake them permanently.');
   }
 
   function buildSlotGrid(){
     const grid = document.getElementById('slotGrid');
+    if(!grid) return;
     grid.innerHTML = '';
     IMG_KEYS.forEach(key=>{
       const slot = document.createElement('div');
@@ -1261,9 +1182,16 @@
         '<input type="file" id="file_' + key + '" accept="image/*" />';
       grid.appendChild(slot);
       const input = slot.querySelector('input[type=file]');
-      input.addEventListener('change', ()=>{
+      input.addEventListener('change', async ()=>{
         const f = input.files && input.files[0];
-        if(f) saveSlotImage(key, f);
+        if(f){
+          const dataUrl = await compressImage(f);
+          window.BUILTIN_IMAGES[key] = dataUrl;
+          resolvedCache[key] = dataUrl;
+          applyImg(key, dataUrl);
+          updateSlotPreviews();
+          toast(IMG_LABELS[key] + ' ready.');
+        }
         input.value = '';
       });
     });
@@ -1272,48 +1200,51 @@
   function updateSlotPreviews(){
     document.querySelectorAll('img[data-slot-preview]').forEach(img=>{
       const key = img.dataset.slotPreview;
-      const src = resolvedCache[key] || IMG_PLACEHOLDER;
-      img.src = src;
+      img.src = window.BUILTIN_IMAGES[key] || resolvedCache[key] || IMG_PLACEHOLDER;
     });
   }
 
   buildSlotGrid();
-
-  document.getElementById('openImgMgrNav').addEventListener('click', ()=>{
-    document.getElementById('imgModal').classList.add('open');
-    nav.classList.remove('open');
-    updateSlotPreviews();
-  });
-  document.getElementById('openImgMgrBanner').addEventListener('click', ()=>{
-    document.getElementById('imgModal').classList.add('open');
-    updateSlotPreviews();
-  });
-  document.getElementById('imgMgrClose').addEventListener('click', ()=>{
-    document.getElementById('imgModal').classList.remove('open');
-  });
-  document.getElementById('imgModal').addEventListener('click', (e)=>{
-    if(e.target.id === 'imgModal') e.currentTarget.classList.remove('open');
-  });
-
-  document.getElementById('autoLoadBtn').addEventListener('click', ()=>{
-    document.getElementById('multiFile').click();
-  });
-  document.getElementById('multiFile').addEventListener('change', (e)=>{
-    const files = e.target.files;
-    if(files && files.length) handleMultiFiles(files);
-    e.target.value = '';
-  });
-
-  document.getElementById('clearImgsBtn').addEventListener('click', async ()=>{
-    await idbClear();
-    IMG_KEYS.forEach(k=> resolvedCache[k] = null);
-    document.getElementById('imgModal').classList.remove('open');
-    toast('Saved images cleared. Reloading...');
-    setTimeout(()=> location.reload(), 600);
-  });
-
   initImages();
-  /* ============ END IMAGE SYSTEM ============ */
+
+  if(isOwner){
+    const modal = document.getElementById('imgModal');
+    modal.classList.add('open');
+    document.getElementById('imgMgrClose').addEventListener('click', ()=> modal.classList.remove('open'));
+    document.getElementById('autoLoadBtn').addEventListener('click', ()=> document.getElementById('multiFile').click());
+    document.getElementById('multiFile').addEventListener('change', (e)=>{
+      if(e.target.files && e.target.files.length) handleFiles(e.target.files);
+      e.target.value = '';
+    });
+    document.getElementById('clearImgsBtn').addEventListener('click', ()=>{
+      window.BUILTIN_IMAGES = {};
+      IMG_KEYS.forEach(k=> resolvedCache[k] = null);
+      updateSlotPreviews();
+      toast('Preview reset.');
+    });
+    document.getElementById('bakeDownloadBtn').addEventListener('click', ()=>{
+      const missing = IMG_KEYS.filter(k => !window.BUILTIN_IMAGES[k]);
+      if(missing.length){
+        toast('Please select all 6 images first (missing: ' + missing.join(', ') + ')');
+        return;
+      }
+      const json = JSON.stringify(window.BUILTIN_IMAGES);
+      const baked = ORIGINAL_HTML.replace(
+        /\/\*__BUILTIN_IMAGES_START__\*\/[\s\S]*?\/\*__BUILTIN_IMAGES_END__\*\//,
+        '/*__BUILTIN_IMAGES_START__*/ window.BUILTIN_IMAGES = ' + json + '; /*__BUILTIN_IMAGES_END__*/'
+      );
+      const blob = new Blob([baked], {type:'text/html;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'primepath-transport-final.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=> URL.revokeObjectURL(a.href), 5000);
+      toast('Final HTML downloaded with all 6 images built in.');
+    });
+  }
+  /* ============ END BUILT-IN IMAGE SYSTEM ============ */
 
   (function canvasBg(){
     const c = document.getElementById('bgCanvas');
