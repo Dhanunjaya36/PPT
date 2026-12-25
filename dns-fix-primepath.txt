@@ -1,3 +1,15 @@
 $TTL 3600
 $ORIGIN primepathtransport.co.uk.
-www 3600 IN CNAME primepathtransport.co.uk.
+
+; Apex — points to your web host IP
+@       3600 IN A      203.0.113.10
+
+; www — alias to apex
+www     3600 IN CNAME  primepathtransport.co.uk.
+
+; Mail
+@       3600 IN MX 10  mail.primepathtransport.co.uk.
+mail    3600 IN A      203.0.113.10
+
+; Common records
+@       3600 IN TXT    "v=spf1 mx -all"
