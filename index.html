@@ -6,13 +6,13 @@
 <title>PRIMEPATH TRANSPORT LTD | Future-Ready Logistics, Courier, Freight & Careers</title>
 <meta name="description" content="PRIMEPATH TRANSPORT LTD — UK road freight, courier, parcel and logistics support. Luton based. Careers: Site Manager, Van Drivers, HGV Drivers, Owner-Drivers. WhatsApp: +44 7407 500996." />
 <meta name="theme-color" content="#070A12" />
-<link rel="icon" href="assets/primepath-05-logo.jpg" />
+<link rel="icon" href="1.jpg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "PRIMEPATH TRANSPORT LTD",
-  "image": "assets/primepath-05-logo.jpg",
+  "image": "5.jpg",
   "telephone": "+447407500996",
   "email": "dhineswaranfire@gmail.com",
   "address": {
@@ -281,7 +281,7 @@
   #toasts{position:fixed;top:86px;right:18px;z-index:100;display:flex;flex-direction:column;gap:8px;pointer-events:none}
   .toast{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(7,10,18,.9);backdrop-filter:blur(12px);box-shadow:var(--glow);font-size:13px;max-width:320px;transition:.3s}
 
-  /* OWNER BAKE MODAL (only visible with ?owner=1) */
+  /* OWNER TOOL (only created with ?owner=1) */
   .img-modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(4,6,12,.92);backdrop-filter:blur(12px);padding:20px}
   .img-modal.open{display:grid}
   .img-mgr{width:min(920px,100%);max-height:92vh;overflow:auto;padding:22px;border-radius:22px}
@@ -788,7 +788,7 @@
   <!-- GALLERY -->
   <section id="gallery" class="wrap">
     <h2 class="section-title reveal">Fleet & <span>operations gallery</span></h2>
-    <p class="section-sub reveal">All six supplied business images are built into the homepage and rotate automatically every 3 seconds in the hero carousel. Click any image to enlarge.</p>
+    <p class="section-sub reveal">All six supplied business images are included on the homepage and rotate automatically every 3 seconds in the hero carousel. Click any image to enlarge.</p>
     <div class="gallery-grid reveal">
       <figure><img data-img="depot" alt="Depot fleet yard" loading="lazy"><figcaption>Depot & fleet yard</figcaption></figure>
       <figure><img data-img="highway" alt="Highway haulage" loading="lazy"><figcaption>Road freight on motorway</figcaption></figure>
@@ -956,36 +956,6 @@
   <button class="modal-nav next" id="lightboxNext" aria-label="Next image">›</button>
 </div>
 
-<!-- OWNER BAKE MODAL (Open with ?owner=1) -->
-<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Owner image baking tool">
-  <div class="glass img-mgr">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <div>
-        <h3>🔧 Owner Tool — Build Images Into HTML</h3>
-        <p class="small" style="margin:4px 0 0">
-          This tool is only visible with <code>?owner=1</code> in the URL. Select your 6 images once, then download the final HTML with images permanently embedded.
-        </p>
-      </div>
-      <button class="btn small-btn" id="imgMgrClose" type="button">Close</button>
-    </div>
-
-    <div class="hero-actions" style="margin-top:14px">
-      <button class="btn primary small-btn" type="button" id="autoLoadBtn">Select 6 Images</button>
-      <button class="btn primary small-btn" type="button" id="bakeDownloadBtn">⬇ Download Final HTML (Images Built-In)</button>
-      <button class="btn small-btn" type="button" id="clearImgsBtn">Reset Preview</button>
-      <input type="file" id="multiFile" accept="image/*" multiple hidden />
-    </div>
-
-    <div class="slot-grid" id="slotGrid"></div>
-    <p class="small" style="margin-top:12px">
-      Or host the files in an <code>assets</code> folder next to this HTML using:
-      <code>primepath-01-depot-fleet.jpg</code>, <code>primepath-02-highway-haulage.jpg</code>,
-      <code>primepath-03-courier-parcel.jpg</code>, <code>primepath-04-control-room.jpg</code>,
-      <code>primepath-05-logo.jpg</code>, <code>primepath-06-ppt-fleet.jpg</code>.
-    </p>
-  </div>
-</div>
-
 <!-- Cookie -->
 <div class="cookie glass" id="cookie">
   <span>This site uses local browser storage for reviews, accent theme and cookie preference. No tracking ads are included in this demo.</span>
@@ -1031,7 +1001,7 @@
   accentBtns.forEach(b => b.addEventListener('click', ()=> applyAccent(b.dataset.accentBtn)));
   try { applyAccent(localStorage.getItem('pp_accent') || 'amber'); } catch(e){ applyAccent('amber'); }
 
-  /* ============ BUILT-IN IMAGE SYSTEM ============ */
+  /* ============ AUTO IMAGE SYSTEM ============ */
   /*__BUILTIN_IMAGES_START__*/ window.BUILTIN_IMAGES = {}; /*__BUILTIN_IMAGES_END__*/
 
   const IMG_KEYS = ['depot','highway','courier','control','logo','ppt'];
@@ -1042,14 +1012,6 @@
     control: 'Control Room',
     logo: 'Company Logo',
     ppt: 'PTT Branded Fleet'
-  };
-  const IMG_CANDIDATES = {
-    depot: ['assets/primepath-01-depot-fleet.jpg','primepath-01-depot-fleet.jpg'],
-    highway: ['assets/primepath-02-highway-haulage.jpg','primepath-02-highway-haulage.jpg'],
-    courier: ['assets/primepath-03-courier-parcel.jpg','primepath-03-courier-parcel.jpg'],
-    control: ['assets/primepath-04-control-room.jpg','primepath-04-control-room.jpg'],
-    logo: ['assets/primepath-05-logo.jpg','primepath-05-logo.jpg'],
-    ppt: ['assets/primepath-06-ppt-fleet.jpg','primepath-06-ppt-fleet.jpg']
   };
 
   const IMG_PLACEHOLDER = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
@@ -1071,6 +1033,64 @@
     });
   }
 
+  function buildCandidates(key){
+    const prefix = {
+      depot: 'primepath-01-depot-fleet',
+      highway: 'primepath-02-highway-haulage',
+      courier: 'primepath-03-courier-parcel',
+      control: 'primepath-04-control-room',
+      logo: 'primepath-05-logo',
+      ppt: 'primepath-06-ppt-fleet'
+    }[key];
+    const num = { depot:'1', highway:'2', courier:'3', control:'4', logo:'5', ppt:'6' }[key];
+    const num0 = num.padStart(2,'0');
+    const list = [];
+
+    // 1. Recommended exact filenames (assets folder then root)
+    list.push('assets/' + prefix + '.jpg');
+    list.push(prefix + '.jpg');
+    list.push('assets/' + prefix + '.jpeg');
+    list.push(prefix + '.jpeg');
+    list.push('assets/' + prefix + '.png');
+    list.push(prefix + '.png');
+    list.push('assets/' + prefix + '.webp');
+    list.push(prefix + '.webp');
+
+    // 2. Simple numbered filenames (root first, then assets)
+    const numBases = [num, num0, 'image'+num, 'img'+num, 'photo'+num, 'pic'+num, 'primepath-'+num];
+    const exts = ['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+    for(const base of numBases){
+      for(const ext of exts){
+        list.push(base + '.' + ext);
+        list.push('assets/' + base + '.' + ext);
+      }
+    }
+
+    // 3. Other descriptive names
+    const descMap = {
+      depot: ['depot-fleet','01-depot-fleet','depot'],
+      highway: ['highway-haulage','02-highway-haulage','highway','motorway'],
+      courier: ['courier-parcel','03-courier-parcel','courier','parcel'],
+      control: ['control-room','04-control-room','control','office','ops'],
+      logo: ['05-logo','logo','primepath-logo'],
+      ppt: ['06-ppt-fleet','ppt-fleet','ppt','ptt-fleet','ptt']
+    }[key];
+    for(const base of descMap){
+      for(const ext of exts){
+        list.push(base + '.' + ext);
+        list.push('assets/' + base + '.' + ext);
+      }
+    }
+
+    // 4. Exact filenames with other extensions
+    for(const ext of ['jpeg','png','webp','JPG','PNG']){
+      list.push('assets/' + prefix + '.' + ext);
+      list.push(prefix + '.' + ext);
+    }
+
+    return Array.from(new Set(list));
+  }
+
   function applyImg(key, src){
     document.querySelectorAll('img[data-img="' + key + '"]').forEach(img=>{
       img.src = src;
@@ -1083,14 +1103,12 @@
 
   async function resolveKey(key){
     if(resolvedCache[key] !== undefined) return resolvedCache[key];
-    // 1. Embedded Base64 in HTML (always works for every customer)
     if(window.BUILTIN_IMAGES && window.BUILTIN_IMAGES[key]){
       resolvedCache[key] = window.BUILTIN_IMAGES[key];
       return resolvedCache[key];
     }
-    // 2. assets folder next to HTML
-    const list = IMG_CANDIDATES[key] || [];
-    for(const url of list){
+    const cands = buildCandidates(key);
+    for(const url of cands){
       const ok = await testImage(url);
       if(ok){ resolvedCache[key] = url; return url; }
     }
@@ -1099,14 +1117,17 @@
   }
 
   async function initImages(){
-    for(const key of IMG_KEYS){
+    const entries = await Promise.all(IMG_KEYS.map(async key => {
       const src = await resolveKey(key);
+      return [key, src];
+    }));
+    for(const [key, src] of entries){
       applyImg(key, src || IMG_PLACEHOLDER);
     }
-    updateSlotPreviews();
+    if(document.getElementById('slotGrid')) updateSlotPreviews();
   }
 
-  /* ============ OWNER BAKE TOOL (only visible with ?owner=1) ============ */
+  /* ============ OPTIONAL OWNER BAKE TOOL (?owner=1) ============ */
   const isOwner = /[?&]owner=1\b/.test(location.search);
 
   function compressImage(file, maxSize, quality){
@@ -1150,28 +1171,42 @@
     return key;
   }
 
-  async function handleFiles(files){
-    const arr = Array.from(files).filter(f=> f.type.startsWith('image/'));
-    if(!arr.length) return;
-    const used = new Set();
-    for(const f of arr){
-      if(used.size >= IMG_KEYS.length) break;
-      const key = autoAssignKey(f.name, used);
-      if(!key) break;
-      used.add(key);
-      const dataUrl = await compressImage(f);
-      window.BUILTIN_IMAGES[key] = dataUrl;
-      resolvedCache[key] = dataUrl;
-      applyImg(key, dataUrl);
-    }
-    updateSlotPreviews();
-    toast('Images selected. Click "Download Final HTML" to bake them permanently.');
+  function updateSlotPreviews(){
+    document.querySelectorAll('img[data-slot-preview]').forEach(img=>{
+      const key = img.dataset.slotPreview;
+      img.src = window.BUILTIN_IMAGES[key] || resolvedCache[key] || IMG_PLACEHOLDER;
+    });
   }
 
-  function buildSlotGrid(){
-    const grid = document.getElementById('slotGrid');
-    if(!grid) return;
-    grid.innerHTML = '';
+  function createOwnerModal(){
+    const modal = document.createElement('div');
+    modal.className = 'img-modal open';
+    modal.id = 'imgModal';
+    modal.innerHTML = `
+      <div class="glass img-mgr">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <h3>🔧 Owner Tool — Build Images Into HTML</h3>
+            <p class="small" style="margin:4px 0 0">
+              Only visible with <code>?owner=1</code>. Select your 6 images once, then download the final HTML with images permanently embedded.
+            </p>
+          </div>
+          <button class="btn small-btn" id="imgMgrClose" type="button">Close</button>
+        </div>
+        <div class="hero-actions" style="margin-top:14px">
+          <button class="btn primary small-btn" type="button" id="autoLoadBtn">Select 6 Images</button>
+          <button class="btn primary small-btn" type="button" id="bakeDownloadBtn">⬇ Download Final HTML (Images Built-In)</button>
+          <input type="file" id="multiFile" accept="image/*" multiple hidden />
+        </div>
+        <div class="slot-grid" id="slotGrid"></div>
+        <p class="small" style="margin-top:12px">
+          Or simply save the images as <code>1.jpg</code>…<code>6.jpg</code> in the same folder as this HTML file.
+        </p>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const grid = modal.querySelector('#slotGrid');
     IMG_KEYS.forEach(key=>{
       const slot = document.createElement('div');
       slot.className = 'slot';
@@ -1195,34 +1230,29 @@
         input.value = '';
       });
     });
-  }
 
-  function updateSlotPreviews(){
-    document.querySelectorAll('img[data-slot-preview]').forEach(img=>{
-      const key = img.dataset.slotPreview;
-      img.src = window.BUILTIN_IMAGES[key] || resolvedCache[key] || IMG_PLACEHOLDER;
-    });
-  }
-
-  buildSlotGrid();
-  initImages();
-
-  if(isOwner){
-    const modal = document.getElementById('imgModal');
-    modal.classList.add('open');
-    document.getElementById('imgMgrClose').addEventListener('click', ()=> modal.classList.remove('open'));
-    document.getElementById('autoLoadBtn').addEventListener('click', ()=> document.getElementById('multiFile').click());
-    document.getElementById('multiFile').addEventListener('change', (e)=>{
-      if(e.target.files && e.target.files.length) handleFiles(e.target.files);
-      e.target.value = '';
-    });
-    document.getElementById('clearImgsBtn').addEventListener('click', ()=>{
-      window.BUILTIN_IMAGES = {};
-      IMG_KEYS.forEach(k=> resolvedCache[k] = null);
+    modal.querySelector('#imgMgrClose').addEventListener('click', ()=> modal.remove());
+    modal.querySelector('#autoLoadBtn').addEventListener('click', ()=> modal.querySelector('#multiFile').click());
+    modal.querySelector('#multiFile').addEventListener('change', async (e)=>{
+      const files = Array.from(e.target.files || []).filter(f=> f.type.startsWith('image/'));
+      if(!files.length) return;
+      const used = new Set();
+      for(const f of files){
+        if(used.size >= IMG_KEYS.length) break;
+        const key = autoAssignKey(f.name, used);
+        if(!key) break;
+        used.add(key);
+        const dataUrl = await compressImage(f);
+        window.BUILTIN_IMAGES[key] = dataUrl;
+        resolvedCache[key] = dataUrl;
+        applyImg(key, dataUrl);
+      }
       updateSlotPreviews();
-      toast('Preview reset.');
+      e.target.value = '';
+      toast('Images selected. Click Download Final HTML to bake them.');
     });
-    document.getElementById('bakeDownloadBtn').addEventListener('click', ()=>{
+
+    modal.querySelector('#bakeDownloadBtn').addEventListener('click', ()=>{
       const missing = IMG_KEYS.filter(k => !window.BUILTIN_IMAGES[k]);
       if(missing.length){
         toast('Please select all 6 images first (missing: ' + missing.join(', ') + ')');
@@ -1243,8 +1273,13 @@
       setTimeout(()=> URL.revokeObjectURL(a.href), 5000);
       toast('Final HTML downloaded with all 6 images built in.');
     });
+
+    updateSlotPreviews();
   }
-  /* ============ END BUILT-IN IMAGE SYSTEM ============ */
+
+  initImages();
+  if(isOwner) createOwnerModal();
+  /* ============ END IMAGE SYSTEM ============ */
 
   (function canvasBg(){
     const c = document.getElementById('bgCanvas');
